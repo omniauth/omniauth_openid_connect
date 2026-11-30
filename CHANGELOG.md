@@ -1,6 +1,9 @@
 # Unreleased
 
 - Drop support for Ruby 2.7 and 3.0. Ruby 3.1 or higher is now required.
+
+# v0.8.2 (2026-11-30)
+
 - Reject unsigned (`alg: none`) ID tokens and ID tokens with no verification key (https://github.com/omniauth/omniauth_openid_connect/security/advisories/GHSA-v3c3-mm3g-r46r)
 
 # v0.8.1 (2026-11-27)
