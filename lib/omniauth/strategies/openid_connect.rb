@@ -300,6 +300,10 @@ module OmniAuth
         decoded = JSON::JWT.decode(id_token, :skip_verification)
         algorithm = decoded.algorithm.to_sym
 
+        # Never accept unsigned ID tokens. json-jwt treats alg "none"
+        # with a nil key and an empty signature as valid.
+        raise CallbackError, error: :invalid_jwt_algorithm, reason: 'Unsigned ID token is not allowed' if algorithm == :none
+
         validate_client_algorithm!(algorithm)
 
         keyset =
@@ -310,7 +314,9 @@ module OmniAuth
             public_key
           end
 
-        decoded.verify!(keyset)
+        raise CallbackError, error: :invalid_jwt_key, reason: "No key available to verify #{algorithm} ID token" if keyset.nil?
+
+        decoded.verify!(keyset, [algorithm])
         ::OpenIDConnect::ResponseObject::IdToken.new(decoded)
       rescue JSON::JWK::Set::KidNotFound
         # If the JWT has a key ID (kid), then we know that the set of
