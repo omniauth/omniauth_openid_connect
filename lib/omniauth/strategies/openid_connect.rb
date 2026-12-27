@@ -235,7 +235,16 @@ module OmniAuth
       private
 
       def fetch_key
-        @fetch_key ||= parse_jwk_key(::OpenIDConnect.http_client.get(client_options.jwks_uri).body)
+        @fetch_key ||= begin
+          response = ::OpenIDConnect.http_client.get(client_options.jwks_uri)
+
+          unless response.success?
+            raise CallbackError, error: :jwks_fetch_failed,
+                                 reason: "Failed to fetch JWKS from #{client_options.jwks_uri}: HTTP #{response.status}"
+          end
+
+          parse_jwk_key(response.body)
+        end
       end
 
       def base64_decoded_jwt_secret
