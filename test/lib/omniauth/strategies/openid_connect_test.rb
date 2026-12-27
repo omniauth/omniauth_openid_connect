@@ -719,6 +719,29 @@ module OmniAuth
         strategy.callback_phase
       end
 
+      def test_callback_phase_with_jwks_uri_error_response
+        [[404, '{"error":"not_found"}'], [503, '<html>Service Unavailable</html>']].each do |status, body|
+          id_token = jwt.to_s
+          state = SecureRandom.hex(16)
+          request.stubs(:params).returns('id_token' => id_token, 'state' => state)
+          request.stubs(:path_info).returns('')
+
+          strategy.options.issuer = 'example.com'
+          strategy.options.client_options.jwks_uri = 'https://jwks.example.com'
+          strategy.options.response_type = 'id_token'
+
+          stub_request(:get, strategy.options.client_options.jwks_uri).to_return(status: status, body: body)
+
+          strategy.call!('rack.session' => { 'omniauth.state' => state, 'omniauth.nonce' => nonce })
+          reason = "Failed to fetch JWKS from https://jwks.example.com: HTTP #{status}"
+          strategy.expects(:fail!).with(
+            :jwks_fetch_failed,
+            all_of(is_a(OmniAuth::Strategies::OpenIDConnect::CallbackError), responds_with(:error_reason, reason))
+          )
+          strategy.callback_phase
+        end
+      end
+
       def test_callback_phase_with_error
         state = SecureRandom.hex(16)
         request.stubs(:params).returns('error' => 'invalid_request')
