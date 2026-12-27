@@ -1,7 +1,7 @@
-# Unreleased
+# v0.9.0 (2026-12-27)
 
 - Drop support for Ruby 2.7 and 3.0. Ruby 3.1 or higher is now required.
-- Fail with `jwks_fetch_failed` when the `jwks_uri` endpoint returns a non-2xx response (https://github.com/omniauth/omniauth_openid_connect/issues/228)
+- Fail with `jwks_fetch_failed` when the `jwks_uri` endpoint returns a non-2xx response (https://github.com/omniauth/omniauth_openid_connect/pull/229)
 
 # v0.8.2 (2026-11-30)
 
