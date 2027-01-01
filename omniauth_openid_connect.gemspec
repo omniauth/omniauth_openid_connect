@@ -31,7 +31,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'omniauth', '>= 1.9', '< 3'
   spec.add_dependency 'openid_connect', '~> 2.2'
   spec.add_dependency 'ostruct', '~> 0.6.3'
-  spec.add_development_dependency 'faker', '~> 3.8'
+  spec.add_development_dependency 'faker', '>= 2.0', '< 4'
   spec.add_development_dependency 'guard', '~> 2.14'
   spec.add_development_dependency 'guard-bundler', '~> 2.2'
   spec.add_development_dependency 'guard-minitest', '>= 2.4', '< 4'
