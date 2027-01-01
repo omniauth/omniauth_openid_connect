@@ -36,7 +36,7 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'guard-bundler', '~> 2.2'
   spec.add_development_dependency 'guard-minitest', '>= 2.4', '< 4'
   spec.add_development_dependency 'minitest', '>= 5.20', '< 7'
-  spec.add_development_dependency 'mocha', '~> 3.1'
+  spec.add_development_dependency 'mocha', '~> 4.0'
   spec.add_development_dependency 'rake', '~> 13.4'
   spec.add_development_dependency 'rubocop', '~> 1.12'
   spec.add_development_dependency 'simplecov', '>= 0.21', '< 2'
